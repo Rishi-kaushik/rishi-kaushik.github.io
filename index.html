@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rishi Kaushik is a PhD student at Virginia Tech interested in theoretical computer science and the design and analysis of algorithms.">
+  <meta name="theme-color" content="#f8faf9">
+  <title>Rishi Kaushik | Academic Homepage</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: #f8faf9;
+  --white: #fff;
+  --ink: #142623;
+  --muted: #475a55;
+  --line: #d7e1dc;
+  --green: #154a3c;
+  --rust: #a43f25;
+  --serif: Iowan Old Style, Palatino Linotype, Palatino, Georgia, serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.65; }
+p, h1, h2, h3, figure, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { color: var(--rust); }
+a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
+.shell { width: min(71rem, calc(100% - 5rem)); margin-inline: auto; }
+.skip-link { position: fixed; z-index: 1; top: .75rem; left: .75rem; padding: .5rem 1rem; background: var(--white); transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 4.8rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.wordmark { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; border: 1px solid var(--line); border-radius: .4rem; font-family: var(--serif); font-size: 1.12rem; color: var(--green); text-decoration: none; background: var(--white); }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(.85rem, 3vw, 2.15rem); }
+nav a { color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2.5rem, 6vw, 6rem); padding-block: clamp(3.75rem, 8vw, 7.25rem); }
+.eyebrow { font-size: .875rem; line-height: 1.5; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; color: var(--green); }
+.profile-line { display: flex; align-items: center; gap: 1rem; }
+.profile-photo { display: grid; place-items: center; width: 5rem; aspect-ratio: 1; flex: none; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: #e8f0eb; color: var(--green); font: 1.5rem var(--serif); }
+.profile-photo img, .profile-photo span { grid-area: 1 / 1; }
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+.affiliation { display: flex; align-items: center; gap: .65rem; }
+.affiliation span { width: 1.1rem; height: 2px; background: var(--rust); flex: none; }
+h1, .section-heading h2, h3, .site-footer h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
+h1 { font-size: clamp(4.15rem, 8.65vw, 8.1rem); line-height: .87; margin: .22em 0 .26em; }
+h1 span { color: var(--rust); }
+.intro { color: var(--muted); font-size: clamp(1.05rem, 1.55vw, 1.22rem); max-width: 35ch; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.8rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; padding: .62rem .95rem; min-height: 2.8rem; border: 1px solid var(--green); border-radius: .35rem; font-size: .91rem; font-weight: 650; text-decoration: none; }
+.primary { background: var(--green); color: var(--white); }
+.primary:hover { background: #0c3329; color: var(--white); }
+.secondary { border-color: var(--line); color: var(--green); }
+.secondary:hover { border-color: var(--rust); }
+
+.graph-card { background: #eef4f0; border: 1px solid #d1ded7; border-radius: .7rem; overflow: hidden; }
+.graph-header { padding: 1rem 1.15rem; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; border-bottom: 1px solid #d1ded7; }
+.graph-header h2 { font-size: .98rem; font-weight: 650; }
+.graph-tag { font-size: .875rem; color: var(--muted); }
+.graph-plot { background-image: radial-gradient(#bdcdc3 1px, transparent 1px); background-size: 17px 17px; background-position: center; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 26 / 17; }
+figcaption { display: flex; flex-wrap: wrap; gap: .4rem 1.15rem; border-top: 1px solid #d1ded7; padding: .82rem 1.15rem; color: var(--muted); font-size: .875rem; }
+.key { display: inline-flex; align-items: center; gap: .45rem; }
+.key-line { width: 1.2rem; height: 2px; background: var(--rust); }
+.key-target { width: .65rem; height: .65rem; border: 2px solid var(--green); border-radius: 50%; }
+
+.page-section { border-top: 1px solid var(--line); padding-block: clamp(2.7rem, 5.5vw, 5rem); }
+.section-heading { margin-bottom: 1.65rem; }
+.section-heading h2, .site-footer h2 { font-size: clamp(2.55rem, 4vw, 3.65rem); line-height: 1.08; }
+.section-heading p { color: var(--muted); margin-top: .5rem; font-size: 1.05rem; }
+.research-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; }
+.research-card { border: 1px solid var(--line); border-radius: .55rem; padding: clamp(1.15rem, 2.6vw, 2rem); background: var(--white); }
+.thesis { border-top: 3px solid var(--rust); }
+.current { border-top: 3px solid var(--green); }
+.card-meta { display: flex; flex-wrap: wrap; gap: .15rem .45rem; }
+.card-meta span { color: var(--rust); }
+h3 { font-size: clamp(1.85rem, 3.2vw, 2.65rem); line-height: 1.08; margin: .45em 0 .45em; }
+.research-card p:not(.eyebrow), aside p { color: var(--muted); max-width: 62ch; }
+.research-card .thesis-result { margin-top: 1rem; color: var(--green); font-weight: 600; }
+.background { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2.5rem, 7vw, 6rem); }
+.timeline > div { padding-block: .8rem; border-top: 1px solid var(--line); }
+.timeline dt { font-weight: 675; }
+.timeline dd { color: var(--muted); font-size: .94rem; }
+aside p + p { margin-top: .8rem; }
+.site-footer { background: #e8f0eb; border-top: 1px solid var(--line); }
+.footer-inner { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 2.3rem; }
+.site-footer h2 { font-size: 2.35rem; margin-bottom: .35rem; }
+.site-footer p { color: var(--muted); }
+.contact-emails { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
+.site-footer a { font-weight: 650; color: var(--green); }
+.site-footer a:hover { color: var(--rust); }
+
+@media (max-width: 48rem) {
+  .shell { width: calc(100% - 3rem); }
+  .hero { grid-template-columns: 1fr; gap: 2.25rem; }
+  .graph-card { max-width: 34rem; }
+  .research-grid, .background { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 25rem) {
+  .shell { width: calc(100% - 2rem); }
+  h1 { font-size: 3.85rem; }
+  .header-inner { min-height: 4rem; }
+  .eyebrow { letter-spacing: .04em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="Rishi Kaushik, home">RK</a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="shell">
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="hero-copy">
+        <div class="profile-line">
+          <div class="profile-photo">
+            <span aria-hidden="true">RK</span>
+            <img id="profile-photo" data-src="profile.jpg" alt="Portrait of Rishi Kaushik" width="80" height="80" hidden>
+          </div>
+          <p class="eyebrow affiliation"><span aria-hidden="true"></span> Virginia Tech · Computer Science</p>
+        </div>
+        <h1 id="name">Rishi<br> Kaushik<span>.</span></h1>
+        <p class="intro">I’m a PhD student at Virginia Tech interested in theoretical computer science, especially the design and analysis of algorithms. Recently, I’ve worked on graph-based approximate nearest-neighbor search.</p>
+        <div class="actions">
+          <a class="button primary" href="#research">Explore my research</a>
+          <a class="button secondary" href="Rishi_Kaushik_CV.pdf">CV (PDF)</a>
+          <a class="button secondary" href="mailto:rkaushik@vt.edu">Email me</a>
+        </div>
+      </div>
+
+      <figure class="graph-card" aria-labelledby="graph-title">
+        <div class="graph-header">
+          <h2 id="graph-title">Greedy graph search</h2>
+          <span class="graph-tag">Illustration</span>
+        </div>
+        <div class="graph-plot">
+          <canvas id="graph" width="520" height="340" role="img" aria-label="A network of points with a highlighted path from the starting point to a target. Each highlighted step goes to an adjacent point closer to the target.">
+            A highlighted greedy path through a graph, from a start point to a target.
+          </canvas>
+        </div>
+        <figcaption>
+          <span class="key"><span class="key-line" aria-hidden="true"></span> Greedy path</span>
+          <span class="key"><span class="key-target" aria-hidden="true"></span> Target</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="page-section" id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title">Research</h2>
+        <p>How sparse can a graph be and still support efficient search?</p>
+      </div>
+      <div class="research-grid">
+        <article class="research-card thesis" id="thesis">
+          <p class="eyebrow card-meta">Master’s thesis <span>·</span> NYU <span>·</span> 2026</p>
+          <h3>Minimum Degree Lower Bound for Navigable Graph</h3>
+          <p>My thesis constructs Euclidean point sets for which any graph supporting greedy search must have a vertex with large out-degree. I completed this work under the supervision of Christopher Musco.</p>
+          <p class="thesis-result">For some sets of <var>n</var> points, every navigable graph has a vertex with out-degree Ω(√<var>n</var>).</p>
+        </article>
+        <article class="research-card current">
+          <p class="eyebrow card-meta">Work in progress</p>
+          <h3>Beam search on navigable graphs</h3>
+          <p>Beam search keeps multiple candidates while exploring a graph. I’m studying when that flexibility lets us use fewer edges, and how beam width interacts with the maximum out-degree.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section background" id="teaching" aria-labelledby="teaching-title">
+      <div>
+        <div class="section-heading">
+          <h2 id="teaching-title">Teaching</h2>
+        </div>
+        <dl class="timeline">
+          <div>
+            <dt>Theory of Algorithms</dt>
+            <dd>Graduate teaching assistant · Virginia Tech · Fall 2026</dd>
+          </div>
+          <div>
+            <dt>Machine Learning</dt>
+            <dd>Teaching assistant · NYU · Fall 2025</dd>
+          </div>
+          <div>
+            <dt>Theory of Computation</dt>
+            <dd>Teaching assistant · NYU · Spring 2025</dd>
+          </div>
+        </dl>
+      </div>
+      <aside aria-labelledby="background-title">
+        <div class="section-heading">
+          <h2 id="background-title">Background</h2>
+        </div>
+        <p>I earned my MS in Computer Science at NYU, where I received the CSE Academic Achievement Master’s Award. I also helped organize a student reading group and gave talks on concentration inequalities and nearest-neighbor search.</p>
+        <p>Before graduate school, I worked at Samsung and Qualcomm on neural-network inference for edge devices.</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="shell footer-inner">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Department of Computer Science, Virginia Tech</p>
+      </div>
+      <div class="contact-emails">
+        <a href="mailto:rkaushik@vt.edu">rkaushik@vt.edu</a>
+        <a href="mailto:rk4870@nyu.edu">rk4870@nyu.edu</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+const portrait = document.querySelector("#profile-photo");
+portrait.addEventListener("load", () => {
+  portrait.previousElementSibling.hidden = true;
+  portrait.hidden = false;
+}, { once: true });
+portrait.src = portrait.dataset.src;
+
+const canvas = document.querySelector("#graph");
+const context = canvas.getContext("2d");
+
+const nodes = [
+  [58, 232], [110, 104], [127, 280], [177, 202], [205, 83],
+  [230, 260], [264, 139], [285, 72], [319, 226], [365, 282],
+  [374, 160], [416, 71], [455, 115], [462, 233], [73, 164],
+  [176, 134], [285, 281], [351, 96], [419, 192], [346, 204],
+];
+
+const edges = [
+  [0, 2], [0, 14], [1, 4], [1, 14], [1, 15], [2, 3], [2, 5],
+  [3, 5], [3, 14], [3, 15], [4, 7], [4, 15], [4, 6], [5, 8],
+  [5, 16], [6, 7], [6, 15], [6, 17], [7, 17], [8, 16], [8, 19],
+  [8, 9], [9, 13], [9, 19], [10, 17], [10, 18], [10, 19], [11, 17],
+  [11, 12], [12, 18], [13, 18], [13, 19], [16, 9],
+];
+const path = [0, 3, 6, 10, 12];
+const width = 520;
+const height = 340;
+
+function drawEdge(from, to, color, thickness) {
+  context.beginPath();
+  context.moveTo(...nodes[from]);
+  context.lineTo(...nodes[to]);
+  context.strokeStyle = color;
+  context.lineWidth = thickness;
+  context.stroke();
+}
+
+function drawPoint(x, y, radius, fill, border) {
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.fillStyle = fill;
+  context.fill();
+  context.strokeStyle = border;
+  context.lineWidth = 2;
+  context.stroke();
+}
+
+function drawGraph() {
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  context.scale(scale, scale);
+  context.lineCap = "round";
+
+  for (const [from, to] of edges) {
+    drawEdge(from, to, "#94ab9e", 1.25);
+  }
+  for (let index = 1; index < path.length; index++) {
+    drawEdge(path[index - 1], path[index], "#a43f25", 3.5);
+  }
+  for (const [index, [x, y]] of nodes.entries()) {
+    const active = path.includes(index);
+    const target = index === path.at(-1);
+    if (target) drawPoint(x, y, 12, "#eef4f0", "#154a3c");
+    drawPoint(x, y, active ? 5.25 : 3.5, active ? "#a43f25" : "#587264", "#eef4f0");
+  }
+  context.font = "650 17px system-ui, sans-serif";
+  context.fillStyle = "#154a3c";
+  context.fillText("Start", 37, 268);
+  context.fillText("Target", 420, 88);
+}
+
+if (context) {
+  drawGraph();
+  window.addEventListener("resize", drawGraph);
+}
+  </script>
+</body>
+</html>
